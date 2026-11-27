@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { FieldLabel, Screen } from "@/components/design/shell";
@@ -7,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { TextInput } from "@/components/ui/fields";
 import { apiFetch } from "@/lib/api/client";
 import { ApiRequestError } from "@/lib/api/types";
+import { rememberReturn } from "@/lib/api/auth";
 import { readSetup } from "@/features/learner/setup";
 
 export default function SaveAccountPage() {
@@ -32,6 +34,7 @@ export default function SaveAccountPage() {
           role: "learner",
         }),
       });
+      rememberReturn();
       await apiFetch("/api/v1/learner/profile", {
         method: "PATCH",
         body: JSON.stringify({
@@ -63,6 +66,9 @@ export default function SaveAccountPage() {
           <TextInput type="password" value={password} onChange={(event) => setPassword(event.target.value)} autoComplete="new-password" />
         </div>
         {error ? <p className="text-sm font-bold text-coral">{error}</p> : null}
+        <p className="text-center text-sm font-extrabold">
+          <Link href="/auth/login" className="text-purple">Already have an account? Sign in</Link>
+        </p>
       </div>
       <div className="mt-8">
         <Button fullWidth disabled={busy} onClick={() => void save()}>

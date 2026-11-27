@@ -45,11 +45,38 @@
   --font-sans: var(--font-nunito);
 }
 
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
 body {
   background: #e7e1ff;
   color: var(--navy);
   font-family: var(--font-nunito), "Nunito", sans-serif;
   overflow-x: hidden;
+}
+
+main {
+  width: min(100%, 64rem);
+}
+
+p,
+h1,
+h2,
+h3,
+li,
+label,
+button,
+a,
+input,
+textarea {
+  overflow-wrap: break-word;
+}
+
+img,
+video,
+canvas {
+  max-width: 100%;
 }
 
 html[data-theme="dark"] {

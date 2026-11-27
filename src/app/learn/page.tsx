@@ -125,8 +125,8 @@ function Home() {
 
       <section className="relative mt-4 overflow-hidden rounded-[28px] bg-gradient-to-b from-[#BEE8FF] via-[#D9F3C8] to-[#8ED56A] px-3 pb-4 pt-3 shadow-[0_12px_28px_rgba(106,56,224,0.1)]">
         <div className="flex items-center gap-1">
-          <Owl className="h-[108px] w-[108px] shrink-0" />
-          <p className="rounded-[22px] bg-white/95 px-3 py-3 text-[15px] font-extrabold leading-tight text-[#3A2E86] shadow-sm">
+          <Owl className="h-20 w-20 shrink-0 sm:h-[108px] sm:w-[108px]" />
+          <p className="min-w-0 rounded-[22px] bg-white/95 px-3 py-3 text-sm font-extrabold leading-tight text-[#3A2E86] shadow-sm sm:text-[15px]">
             Ready to learn Maths today?
           </p>
         </div>
@@ -145,7 +145,7 @@ function Home() {
         </Link>
       </section>
 
-      <div className="mt-4 grid grid-cols-3 gap-3">
+      <div className="mt-4 grid grid-cols-3 gap-2 sm:gap-3">
         <ActionTile href="/learn/practice" tint="bg-[#FFF4D2]" mark="🏆" label="Daily Learning" />
         <ActionTile href="/learn/progress" tint="bg-[#FFF4D2]" mark="★" label="My Progress" />
         <ActionTile href="/learn/achievements" tint="bg-[#E7DEFF]" mark="🏅" label="Achievements" />

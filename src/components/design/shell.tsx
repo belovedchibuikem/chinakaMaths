@@ -14,7 +14,7 @@ export function Screen({
   return (
     <main
       className={cn(
-        "mx-auto flex min-h-dvh w-full max-w-5xl flex-col px-4 pb-32 pt-6 sm:px-6 lg:px-10",
+        "mx-auto flex min-h-dvh w-full max-w-5xl flex-col px-4 pb-28 pt-5 sm:px-6 sm:pb-32 sm:pt-6 lg:px-10",
         purple ? "bg-purple text-white" : "bg-canvas text-navy",
         className,
       )}

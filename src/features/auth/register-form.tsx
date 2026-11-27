@@ -8,7 +8,7 @@ import { z } from "zod";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Field, TextInput } from "@/components/ui/fields";
-import { homeFor, type Account } from "@/lib/api/auth";
+import { homeFor, rememberReturn, type Account } from "@/lib/api/auth";
 import { apiFetch } from "@/lib/api/client";
 import { ApiRequestError } from "@/lib/api/types";
 
@@ -50,6 +50,7 @@ export function RegisterForm({
         method: "POST",
         body: JSON.stringify({ ...values, role }),
       });
+      rememberReturn();
       router.push(homeFor(account));
     } catch (error) {
       if (error instanceof ApiRequestError) {

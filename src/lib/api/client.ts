@@ -32,15 +32,18 @@ export async function readApiError(response: Response): Promise<ApiRequestError>
   );
 }
 
-export async function apiFetch<T>(path: string, init: RequestInit = {}): Promise<T> {
-  const method = (init.method ?? "GET").toUpperCase();
-  const headers = new Headers(init.headers);
+type ApiRequest = RequestInit & { redirectOn401?: boolean };
+
+export async function apiFetch<T>(path: string, init: ApiRequest = {}): Promise<T> {
+  const { redirectOn401 = true, ...request } = init;
+  const method = (request.method ?? "GET").toUpperCase();
+  const headers = new Headers(request.headers);
 
   if (!headers.has("Accept")) {
     headers.set("Accept", "application/json");
   }
 
-  if (init.body && !headers.has("Content-Type")) {
+  if (request.body && !headers.has("Content-Type")) {
     headers.set("Content-Type", "application/json");
   }
 
@@ -55,7 +58,7 @@ export async function apiFetch<T>(path: string, init: RequestInit = {}): Promise
 
   try {
     response = await fetch(apiUrl(path), {
-      ...init,
+      ...request,
       headers,
       credentials: "include",
     });
@@ -71,7 +74,7 @@ export async function apiFetch<T>(path: string, init: RequestInit = {}): Promise
   if (!response.ok) {
     const error = await readApiError(response);
 
-    if (error.status === 401 && shouldSendToLogin(path)) {
+    if (error.status === 401 && redirectOn401 && shouldSendToLogin(path)) {
       window.dispatchEvent(new Event("chinka:login-required"));
       return new Promise(() => undefined);
     }
@@ -91,7 +94,8 @@ function shouldSendToLogin(path: string): boolean {
     return false;
   }
 
-  if (window.location.pathname.startsWith("/auth/")) {
+  const page = window.location.pathname;
+  if (page === "/" || page === "/welcome" || page === "/role" || page.startsWith("/setup") || page.startsWith("/auth/")) {
     return false;
   }
 

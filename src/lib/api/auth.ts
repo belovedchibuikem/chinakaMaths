@@ -27,8 +27,26 @@ export function homeFor(account: Pick<Account, "role" | "status">): string {
   return "/learn";
 }
 
-export function currentAccount(): Promise<Account> {
-  return apiFetch<Account>("/api/v1/auth/me");
+const RETURNING_KEY = "chinka-returning";
+
+export function rememberReturn(): void {
+  if (typeof window === "undefined") {
+    return;
+  }
+
+  window.localStorage.setItem(RETURNING_KEY, "1");
+}
+
+export function isReturning(): boolean {
+  if (typeof window === "undefined") {
+    return false;
+  }
+
+  return window.localStorage.getItem(RETURNING_KEY) === "1";
+}
+
+export function currentAccount(options?: { redirectOn401?: boolean }): Promise<Account> {
+  return apiFetch<Account>("/api/v1/auth/me", { redirectOn401: options?.redirectOn401 ?? true });
 }
 
 export function logoutAccount(): Promise<void> {

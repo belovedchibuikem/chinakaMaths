@@ -8,10 +8,10 @@ export default function LoginPage() {
     <Screen className="pb-10">
       <section className="overflow-hidden rounded-[32px] bg-gradient-to-br from-[#8B74FF] to-[#5B3FE0] px-5 py-6 text-white">
         <div className="flex items-center gap-3">
-          <Owl className="h-24 w-24" />
-          <div>
-            <h1 className="text-2xl font-extrabold leading-tight">Welcome, Parent/Guardian!</h1>
-            <p className="mt-1 text-sm font-bold text-white/85">Monitor your child&apos;s learning, progress and achievements.</p>
+          <Owl className="h-20 w-20 shrink-0 sm:h-24 sm:w-24" />
+          <div className="min-w-0">
+            <h1 className="text-2xl font-extrabold leading-tight">Welcome back</h1>
+            <p className="mt-1 text-sm font-bold text-white/85">Sign in to continue. Learners go straight to their class.</p>
           </div>
         </div>
       </section>
@@ -21,10 +21,12 @@ export default function LoginPage() {
       </p>
       <p className="mt-2 text-center text-sm font-bold text-navy/60">or</p>
       <p className="mt-2 text-center text-sm font-extrabold">
-        <Link href="/auth/parent" className="text-purple">Create Parent Account</Link>
+        <Link href="/setup/profile" className="text-purple">New learner? Create a profile</Link>
       </p>
-      <p className="mt-4 text-center text-xs font-bold text-navy/50">
-        <Link href="/role">Learners and teachers start from role selection</Link>
+      <p className="mt-3 text-center text-sm font-bold text-navy/60">
+        <Link href="/auth/parent" className="text-purple">Parent account</Link>
+        <span className="px-2">·</span>
+        <Link href="/auth/teacher" className="text-purple">Teacher account</Link>
       </p>
     </Screen>
   );

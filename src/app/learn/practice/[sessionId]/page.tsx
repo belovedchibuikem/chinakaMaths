@@ -257,7 +257,7 @@ function SessionFlow() {
       ) : (
         <SoftCard>
           <QuestionPicture prompt={question.prompt} />
-          <p className="text-center text-[17px] font-extrabold leading-snug">{question.prompt}</p>
+          <p className="break-words text-center text-[17px] font-extrabold leading-snug sm:text-xl">{question.prompt}</p>
           {phase === "hint" && hint ? <HintCard hint={hint} index={hintIndex} onIndex={setHintIndex} onClose={() => setPhase("question")} /> : null}
           {showChoices ? (
             <ul className="mt-4 space-y-3">
@@ -275,7 +275,7 @@ function SessionFlow() {
                       }`}
                     >
                       <span className={`flex h-8 w-8 items-center justify-center rounded-full ${wrong ? "bg-white text-coral" : "bg-white text-purple"}`}>{choice.label}</span>
-                      <span className="flex-1">{choice.value}</span>
+                      <span className="min-w-0 flex-1 break-words">{choice.value}</span>
                       {wrong ? <span aria-hidden>×</span> : null}
                     </button>
                   </li>

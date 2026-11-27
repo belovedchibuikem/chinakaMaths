@@ -9,7 +9,7 @@ import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Field, TextInput } from "@/components/ui/fields";
 import { apiFetch } from "@/lib/api/client";
-import { homeFor, type Account } from "@/lib/api/auth";
+import { homeFor, rememberReturn, type Account } from "@/lib/api/auth";
 import { ApiRequestError } from "@/lib/api/types";
 
 const schema = z.object({
@@ -37,6 +37,7 @@ export function LoginForm() {
         method: "POST",
         body: JSON.stringify(values),
       });
+      rememberReturn();
       router.push(homeFor(account));
     } catch (error) {
       if (error instanceof ApiRequestError) {

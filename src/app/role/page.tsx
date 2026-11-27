@@ -25,17 +25,17 @@ const roles = [
 
 export default function RolePage() {
   return (
-    <Screen className="px-5 pt-8">
-      <h1 className="text-center text-[1.85rem] font-extrabold leading-[1.15] text-purple">
+    <Screen className="px-4 pt-8 sm:px-6">
+      <h1 className="text-center text-3xl font-extrabold leading-[1.15] text-purple sm:text-4xl">
         Who is using
         <br />
         ChinkaMathsSteps?
       </h1>
       <p className="mt-2 text-center text-[15px] font-bold text-navy/65">Choose your role to continue.</p>
-      <ul className="mt-6 space-y-4">
+      <ul className="mx-auto mt-6 w-full max-w-xl space-y-4">
         {roles.map((role) => (
           <li key={role.href}>
-            <Link href={role.href} className="flex min-h-[92px] items-center gap-3 rounded-[28px] bg-white px-3 py-3 shadow-[0_10px_28px_rgba(106,56,224,0.08)]">
+            <Link href={role.href} className="flex min-h-[92px] items-center gap-3 rounded-[28px] bg-white px-3 py-3 shadow-[0_10px_28px_rgba(106,56,224,0.08)] sm:px-4">
               <span className="overflow-hidden rounded-full">{role.art}</span>
               <span className="min-w-0 flex-1 text-left">
                 <span className="block text-[17px] font-extrabold text-purple">{role.title}</span>
@@ -46,6 +46,9 @@ export default function RolePage() {
           </li>
         ))}
       </ul>
+      <p className="mt-6 text-center text-sm font-extrabold">
+        <Link href="/auth/login" className="text-purple">I already have an account</Link>
+      </p>
     </Screen>
   );
 }

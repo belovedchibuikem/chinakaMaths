@@ -5,7 +5,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/progress";
 import { ErrorState } from "@/components/ui/states";
-import { currentAccount, homeFor, logoutAccount, type Account, type AccountRole } from "@/lib/api/auth";
+import { currentAccount, homeFor, logoutAccount, rememberReturn, type Account, type AccountRole } from "@/lib/api/auth";
 import { ApiRequestError } from "@/lib/api/types";
 
 export function AccountGate({
@@ -46,6 +46,7 @@ export function AccountGate({
           return;
         }
 
+        rememberReturn();
         setAccount(next);
       })
       .catch((reason: unknown) => {

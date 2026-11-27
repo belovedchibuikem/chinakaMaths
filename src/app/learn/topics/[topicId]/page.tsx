@@ -113,7 +113,7 @@ function TopicOverview() {
       <section className="overflow-hidden rounded-[28px] bg-gradient-to-b from-[#C8F0FF] to-[#B7E7A0] px-3 py-3">
         <div className="flex items-center justify-between gap-2">
           <div className="rounded-2xl bg-[#2F6B3A] px-3 py-3 text-white shadow-md">
-            <p className={`text-center font-extrabold tracking-tight ${lessonFor(skill, title).board.length > 18 ? "text-[15px] leading-tight" : "text-[22px]"}`}>{lessonFor(skill, title).board}</p>
+            <p className={`break-words text-center font-extrabold tracking-tight ${lessonFor(skill, title).board.length > 18 ? "text-[15px] leading-tight sm:text-lg" : "text-xl sm:text-[22px]"}`}>{lessonFor(skill, title).board}</p>
           </div>
           <Owl className="h-28 w-28" />
         </div>
