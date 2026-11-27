@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 
-const apiOrigin = process.env.API_PROXY_URL ?? "http://127.0.0.1:8000";
+const apiOrigin = process.env.API_PROXY_URL
+  ?? (process.env.VERCEL === "1" ? "https://maths.carschek.com" : "http://127.0.0.1:8000");
 
 const nextConfig: NextConfig = {
   // Learner, parent, teacher, and admin responses are per user.
